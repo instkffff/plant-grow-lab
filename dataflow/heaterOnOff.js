@@ -1,5 +1,6 @@
 import { TempAvg } from './trigger.js'
 import { getValue, getRow } from '../sqlite/read.js'
+import { heaterToggle } from './tools/devices/heater.js'
 
 function heaterOnOff(data) {
     if ( TempAvg(data) ){
