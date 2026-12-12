@@ -33,8 +33,8 @@ function startStop(data) {
             // 系统启动
             const { TSET, HSET, F } = getSystemSetting()
             // 1. 打开正压风机
-            newAirValve('W1', F)
-            newAirValve('W2', F)
+            newAirValve('W1', 1)
+            newAirValve('W2', 1)
 
             // 2. 打开制冷器
             coolerOpen('S1')
