@@ -10,6 +10,8 @@ import { setTH } from '../dataflow/setTH.js';
 import { setValve } from '../dataflow/setValve.js';
 import { waterFill } from '../dataflow/waterFill.js';
 import { lightBridge } from '../dataflow/lightBridge.js';
+import { heaterOnOff } from '../dataflow/heaterOnOff.js';
+
 
 
 let client = null;
@@ -37,6 +39,7 @@ const handleMain = (msgString) => {
         setTH(data);
         setValve(data);
         waterFill(data);
+        heaterOnOff(data);
         lightBridge(data);
     } catch (e) {
         console.error('更新数据失败:', e);

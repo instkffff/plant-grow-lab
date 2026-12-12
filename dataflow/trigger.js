@@ -13,7 +13,8 @@ const triggerConfig = [
     { name: 'LightK', nodes: ['PLANT'], groups: ['G11', 'G12', 'G13', 'G21', 'G22', 'G23', 'G31', 'G32', 'G33', 'G41', 'G42', 'G43'], keys: ['K'] },
     { name: 'LightR', nodes: ['PLANT'], groups: ['G11', 'G12', 'G13', 'G21', 'G22', 'G23', 'G31', 'G32', 'G33', 'G41', 'G42', 'G43'], keys: ['R'] },
     { name: 'LightB', nodes: ['PLANT'], groups: ['G11', 'G12', 'G13', 'G21', 'G22', 'G23', 'G31', 'G32', 'G33', 'G41', 'G42', 'G43'], keys: ['B'] },
-    { name: 'LightW', nodes: ['PLANT'], groups: ['G11', 'G12', 'G13', 'G21', 'G22', 'G23', 'G31', 'G32', 'G33', 'G41', 'G42', 'G43'], keys: ['W'] }
+    { name: 'LightW', nodes: ['PLANT'], groups: ['G11', 'G12', 'G13', 'G21', 'G22', 'G23', 'G31', 'G32', 'G33', 'G41', 'G42', 'G43'], keys: ['W'] },
+    { name: 'TempAvg', nodes: ['COOLHUM'], groups: ['S1', 'S2', 'S3', 'S4'], keys: ['T'] }
 ]
 
 const asArray = (v) => (Array.isArray(v) ? v : [])
@@ -39,4 +40,4 @@ const makeTrigger = ({ name, ...config }) => {
 const triggers = {}
 triggerConfig.forEach(cfg => { triggers[cfg.name] = makeTrigger(cfg) })
 
-export const { SENSORENV, SENSORPLANT, ENVSETTH, WATER, PLANT, SYSSTART, CO2, waterLow, waterHigh, LightID, LightMode, LightK, LightR, LightB, LightW } = triggers
+export const { SENSORENV, SENSORPLANT, ENVSETTH, WATER, PLANT, SYSSTART, CO2, waterLow, waterHigh, LightID, LightMode, LightK, LightR, LightB, LightW, TempAvg } = triggers

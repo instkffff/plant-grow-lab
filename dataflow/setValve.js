@@ -27,11 +27,11 @@ function setValve(data) {
         console.log(CO2Value)
 
         if (CO2Value > 1000) {
-            newAirValve('W1', F*2)
-            newAirValve('W2', F*2)
+            newAirValve('W1', 1)
+            newAirValve('W2', 1)
         } else if (CO2Value < 800) {
-            newAirValve('W1', F)
-            newAirValve('W2', F)
+            newAirValve('W1', 0)
+            newAirValve('W2', 0)
         }
     }
 }

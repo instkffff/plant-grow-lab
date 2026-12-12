@@ -17,12 +17,31 @@ import { mqttPublish, reqWrite } from '../../../mqtt/mqtt.js'
  * @returns {void}
  */
 function newAirValve(valve, F) {
-    const msg = {
+    /* const msg = {
         node: "NEWAIR",
         group: "VALVE",
         tag: valve,
         value: F
+    } */
+
+    let msg = {}
+
+    if (valve == 'W1') {
+        msg = {
+            node: "COOLHUM",
+            group: "S1",
+            tag: "K2",
+            value: F
+        }
+    } else if (valve == 'W2') {
+        msg = {
+            node: "COOLHUM",
+            group: "S2",
+            tag: "K2",
+            value: F
+        }
     }
+
     const msgobj = msgMaker(msg)
     try {
         mqttPublish(reqWrite, JSON.stringify(msgobj))
