@@ -16,10 +16,12 @@ function heaterOnOff(data) {
         if ( Tavg < Tset - 0.5 ){
             heaterToggle('S1', true)
             heaterToggle('S2', true)
+            console.log('heater on')
         }
         else{
             heaterToggle('S1', false)
             heaterToggle('S2', false)
+            console.log('heater off')
         }
     }
 }
