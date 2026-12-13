@@ -66,6 +66,12 @@ function startStop(data) {
             drySetT('S2', TSET)
 
             // 5. 打开加湿机
+            wetAdd('S1', 1)
+            wetAdd('S2', 1)
+            wetAdd('S3', 1)
+            wetAdd('S4', 1)
+            wetAdd('S5', 1)
+
             wetToggle('S1', 1)
             wetToggle('S2', 1)
             wetToggle('S3', 1)
@@ -105,6 +111,12 @@ function startStop(data) {
             dryToggle('S2', 0)
 
             // 5. 关闭加湿机
+            wetAdd('S1', 0)
+            wetAdd('S2', 0)
+            wetAdd('S3', 0)
+            wetAdd('S4', 0)
+            wetAdd('S5', 0)
+
             wetToggle('S1', 0)
             wetToggle('S2', 0)
             wetToggle('S3', 0)

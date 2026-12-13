@@ -29,14 +29,14 @@ function newAirValve(valve, F) {
     if (valve == 'W1') {
         msg = {
             node: "COOLHUM",
-            group: "S1",
+            group: "S4",
             tag: "K2",
             value: F
         }
     } else if (valve == 'W2') {
         msg = {
             node: "COOLHUM",
-            group: "S2",
+            group: "S5",
             tag: "K2",
             value: F
         }

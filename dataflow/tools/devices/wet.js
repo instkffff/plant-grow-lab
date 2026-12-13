@@ -61,19 +61,11 @@ function wetSetH(group, humidity) {
  */
 function wetAdd(group, state) {
 
-    let Value = 0
-
-    if ( state === 1 ){
-        Value = 6001
-    } else {
-        Value = 0
-    }
-
     const msg = {
         node: "COOLHUM",
         group: group,
         tag: "K1",
-        value: Value
+        value: state
     }
     const msgobj = msgMaker(msg)
     try {

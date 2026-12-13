@@ -38,7 +38,7 @@ const handleMain = (msgString) => {
         startStop(data);
         setTH(data);
         setValve(data);
-        waterFill(data);
+        // waterFill(data);
         heaterOnOff(data);
         lightBridge(data);
     } catch (e) {
