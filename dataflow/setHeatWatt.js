@@ -1,4 +1,4 @@
-import { TempAvg } from './trigger.js'
+import { TempAvg, ENVSETTH } from './trigger.js'
 import { getValue, getRow } from '../sqlite/read.js'
 
 import { wind } from '../config.js'
@@ -25,7 +25,7 @@ function wattPercent(heatWatt, wind, tempAim, tempCur) {
 }
 
 function setHeatWatt(data) {
-    if (TempAvg(data)) {
+    if (TempAvg(data) || ENVSETTH(data)) {
         const temps = [
             getValue('ENVSYSTEM', 'ENV', 'T1'),
             getValue('ENVSYSTEM', 'ENV', 'T2'),
@@ -41,6 +41,8 @@ function setHeatWatt(data) {
 
         const Tavg = temps.reduce((a, b) => a + b, 0) / 40
         const percent = wattPercent(heatWatt, wind, Taim, Tavg)
+
+        console.log(percent)
 
         heaterSetP("S1", percent)
         heaterSetP("S2", percent)
