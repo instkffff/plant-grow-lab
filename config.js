@@ -20,7 +20,7 @@ const SSHUM = [
     'E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6',
     'E7', 'E8', 'E9', 'E10', 'E11', 'E12',
     'WR', 'WCSET', 'WOSET', 'WT',
-    'K1', 'K2', 'K3', 'K4'
+    'K1', 'K2', 'K3', 'K4', 'PH'
 ]
 
 const HEATDEHUM = [
@@ -95,4 +95,6 @@ const respWrite = '/neuron/system/write/resp';
 
 const main = '/neuron/system';
 
-export { NEWAIR, HEATDEHUM, COOLHUM, PLANT, ENVSYSTEM, mqttBroker, reqWrite, respWrite, main }
+const wind = 1500
+
+export { NEWAIR, HEATDEHUM, COOLHUM, PLANT, ENVSYSTEM, mqttBroker, reqWrite, respWrite, main, wind }
