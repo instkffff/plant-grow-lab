@@ -12,6 +12,8 @@ import { waterFill } from '../dataflow/waterFill.js';
 import { lightBridge } from '../dataflow/lightBridge.js';
 import { heaterOnOff } from '../dataflow/heaterOnOff.js';
 
+import { setHeatWatt } from '../dataflow/setHeatWatt.js';
+
 
 
 let client = null;
@@ -39,6 +41,7 @@ const handleMain = (msgString) => {
         setTH(data);
         setValve(data);
         // waterFill(data);
+        setHeatWatt(data);
         heaterOnOff(data);
         lightBridge(data);
     } catch (e) {

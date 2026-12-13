@@ -42,4 +42,19 @@ function heaterToggle(group, state) {
     }
 }
 
-export { heaterSetT, heaterToggle }
+function heaterSetP(group, percent) {
+    const msg = {
+        node: "HEATDEHUM",
+        group: group,
+        tag: "PH",
+        value: percent
+    }
+    const msgobj = msgMaker(msg)
+    try {
+        mqttPublish(reqWrite, JSON.stringify(msgobj))
+    } catch (error) {
+        console.error("Error publishing message heaterSetP:", error);
+    }
+}
+
+export { heaterSetT, heaterToggle, heaterSetP }
