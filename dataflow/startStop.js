@@ -49,8 +49,8 @@ function startStop(data) {
             coolerSetTemp('S4', TSET)
             coolerSetTemp('S5', TSET)
             // 3. 打开温控器
-            heaterToggle('S1', 12)
-            heaterToggle('S2', 12)
+            heaterToggle('S1', 10)
+            heaterToggle('S2', 10)
             
             heaterSetT('S1', TSET-1)
             heaterSetT('S2', TSET-1)
@@ -103,8 +103,8 @@ function startStop(data) {
             coolerClose('S5')
 
             // 3. 关闭温控器
-            heaterToggle('S1', 22)
-            heaterToggle('S2', 22)
+            heaterToggle('S1', 20)
+            heaterToggle('S2', 20)
 
             // 4. 关闭除湿机
             dryToggle('S1', 0)
