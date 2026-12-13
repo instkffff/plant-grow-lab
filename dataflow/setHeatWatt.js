@@ -33,11 +33,8 @@ function setHeatWatt(data) {
             getValue('ENVSYSTEM', 'ENV', 'T4')
         ]
 
-        // 任一温度读取失败则不执行
-        if (temps.some(t => t === null)) return
-
         const Taim = getValue('ENVSYSTEM', 'SETTING', 'TSET')
-        if (Taim === null) return
+        console.log(Taim)
 
         const Tavg = temps.reduce((a, b) => a + b, 0) / 40
 
