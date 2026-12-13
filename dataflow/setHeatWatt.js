@@ -18,10 +18,10 @@ function wattPercent(heatWatt, wind, tempAim, tempCur) {
     }
 
     const outputWatt = wind * tempDiff * 0.335
-    const percent = outputWatt / heatWatt * 100
+    const percent = outputWatt / heatWatt * 1000
 
-    // 限制在 3% ~ 100%
-    return Math.min(Math.max(percent, 3), 100)
+    // 限制在 3% ~ 100%，取整
+    return Math.round(Math.min(Math.max(percent, 3), 100))
 }
 
 function setHeatWatt(data) {
