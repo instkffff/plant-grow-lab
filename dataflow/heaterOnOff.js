@@ -1,9 +1,9 @@
-import { TempAvg } from './trigger.js'
+import { SENSORPLANT, ENVSETTH } from './trigger.js'
 import { getValue, getRow } from '../sqlite/read.js'
-import { heaterToggle } from './tools/devices/heater.js'
+import { heaterSetT, heaterToggle } from './tools/devices/heater.js'
 
 function heaterOnOff(data) {
-    if ( TempAvg(data) ){
+    if ( SENSORPLANT(data) ){
 
         const T1 = getValue('ENVSYSTEM', 'ENV', 'T1')
         const T2 = getValue('ENVSYSTEM', 'ENV', 'T2')
@@ -11,6 +11,8 @@ function heaterOnOff(data) {
         const T4 = getValue('ENVSYSTEM', 'ENV', 'T4')
 
         const Tavg = (T1 + T2 + T3 + T4) / 40
+
+        console.log(Tavg)
 
         const Tset = getValue('ENVSYSTEM', 'SETTING', 'TSET')
         const systemK = getValue('ENVSYSTEM', 'SETTING', 'KS')
