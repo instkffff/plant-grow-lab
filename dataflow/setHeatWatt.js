@@ -14,14 +14,14 @@ function wattPercent(heatWatt, wind, tempAim, tempCur) {
 
     // 不需要加热，按业务下限 3% 输出
     if (tempDiff <= 0) {
-        return 3
+        return 30
     }
 
     const outputWatt = wind * tempDiff * 0.335
     const percent = outputWatt / heatWatt * 1000
 
     // 限制在 3% ~ 100%，取整
-    return Math.round(Math.min(Math.max(percent, 3), 1000))
+    return Math.round(Math.min(Math.max(percent, 30), 1000))
 }
 
 function setHeatWatt(data) {
