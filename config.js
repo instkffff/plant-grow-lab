@@ -47,7 +47,7 @@ const COOLHUM = [
     { name: 'S5', keys: SSCOOL },
 ]
 
-const GT = ['ID', 'MODE', 'K', 'R', 'B', 'W', 'Y', 'M', 'D', 'HH', 'MM']
+const GT = ['ID', 'MODE', 'K', 'R', 'B', 'W1', 'W2', 'Y', 'M', 'D', 'HH', 'MM']
 
 const PLANT = [
     { name: 'G11', keys: GT },
