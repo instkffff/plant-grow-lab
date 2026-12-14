@@ -3,7 +3,7 @@ import { SocksClient } from 'socks';
 
 const PROXY_HOST = '127.0.0.1';
 const PROXY_PORT = 2080;
-const TCP_HOST = '192.168.80.200';
+const TCP_HOST = '192.168.80.214';
 const TCP_PORT = 4000;
 const COM_PORT = 'COM9';
 const BAUD_RATE = 9600;
