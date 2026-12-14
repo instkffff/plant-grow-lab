@@ -57,7 +57,7 @@ function PLANT(ST1) {
         },
         {
             "type": 4,
-            "name": "W",
+            "name": "W1",
             "attribute": 6,
             "precision": 0,
             "decimal": 0,
@@ -68,7 +68,7 @@ function PLANT(ST1) {
         },
         {
             "type": 4,
-            "name": "Y",
+            "name": "W2",
             "attribute": 6,
             "precision": 0,
             "decimal": 0,
@@ -79,7 +79,7 @@ function PLANT(ST1) {
         },
         {
             "type": 4,
-            "name": "M",
+            "name": "Y",
             "attribute": 6,
             "precision": 0,
             "decimal": 0,
@@ -90,7 +90,7 @@ function PLANT(ST1) {
         },
         {
             "type": 4,
-            "name": "D",
+            "name": "M",
             "attribute": 6,
             "precision": 0,
             "decimal": 0,
@@ -101,7 +101,7 @@ function PLANT(ST1) {
         },
         {
             "type": 4,
-            "name": "HH",
+            "name": "D",
             "attribute": 6,
             "precision": 0,
             "decimal": 0,
@@ -112,12 +112,23 @@ function PLANT(ST1) {
         },
         {
             "type": 4,
-            "name": "MM",
+            "name": "HH",
             "attribute": 6,
             "precision": 0,
             "decimal": 0,
             "bias": 0,
             "address": `${ST1}!400011`,
+            "description": "",
+            "unit": ""
+        },
+        {
+            "type": 4,
+            "name": "MM",
+            "attribute": 6,
+            "precision": 0,
+            "decimal": 0,
+            "bias": 0,
+            "address": `${ST1}!400012`,
             "description": "",
             "unit": ""
         }

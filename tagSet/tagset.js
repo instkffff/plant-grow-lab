@@ -13,10 +13,11 @@ const baseUrl = 'http://192.168.50.127:7000';
 const name = 'admin';
 const password = '0000';
 
-/* const token = await login(baseUrl, name, password);
+/* 
+const token = await login(baseUrl, name, password);
 console.log(token); */
 
-const key = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJuZXVyb24iLCJib2R5RW5jb2RlIjowLCJleHAiOjE3OTQyMjkzMzIsImlhdCI6MTc5NDIyNTczMiwiaXNzIjoibmV1cm9uIn0.m8t3kOIFnfeCs4J_qcq6nkDjtcMKekuI4NsLBIzySteEFDb-fwUl1uaDkmL2yFmWKlZemZ9mqDryGTtRnQmp2uIYNpFQPRP_SaVkKTm2XlDy5j5FuRisKjy2pMhZRA0qW4uIANMknZta7EtPzYajh6M9iiQY2oE0r3sv0NfH5OLfY_ZXoAJa8_uvUSVbhgY3SWwvwo9O3L3R0YtfjGcsafIMqI1d8gKkP9zAQAUO6qWDPlqSDTTX_lBE7HrkmY20To2jVuElkhIGNYMG4wdBjw1KO5uM2icnf_e99m4dCg6Adgq78kyw5KiypCW0lGcvAjtCGLY7s4ylsylSR46GXw';
+const key = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJuZXVyb24iLCJib2R5RW5jb2RlIjowLCJleHAiOjE3OTcyNTc2MzgsImlhdCI6MTc5NzI1NDAzOCwiaXNzIjoibmV1cm9uIn0.yk-WtzvezIVSAGARPukR2hfuvUEy0f0GzFnem1zlWIThIUpWfY8FOosq4Ddo3HEecn5dgcQOEBTJRAqK7_Hp3isFDqSfE4byyJ5F6SiRYSms9tfK1iM3UtEPTW3tQZu0qKUNdGCygVK1YKbw0dQ6qB1u_tRiXTLcWZjDNSw_JpDy24Bd3tQ5jolbdMkTHF8GksXA_Pi26DZSBtEGQnZcXj8HLzaZlctDqHnDdPNbUCXLMdINtdFKkz_Mr-QqnmtVWOwmCPcZoSu-WHmItgOPsq_LyUYyr04MKQ0FxZfUlh07_8LytmU4C8l7wG5X0xqtvn8xQA8oF9q6X-r6xtRNig';
 
 /* const node = await fetchTags(baseUrl, key, 'ENVSYSTEM', 'SETTING');
 
@@ -29,8 +30,8 @@ console.log('Written to', tempPath); */
 
 await insertTags(baseUrl, key, 'COOLHUM', 'S5', node); */
 
-/* const node = PLANT(12);
+const node = PLANT("12");
 
-await insertTags(baseUrl, key, 'PLANT', 'G43', node); */
+await insertTags(baseUrl, key, 'PLANT', 'G43', node);
 
-await insertTags(baseUrl, key, 'ENVSYSTEM', 'EQ', EQ);
+/* await insertTags(baseUrl, key, 'ENVSYSTEM', 'EQ', EQ); */
