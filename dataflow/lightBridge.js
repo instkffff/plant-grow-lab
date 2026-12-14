@@ -16,7 +16,7 @@ data example
 } 
 */
 
-import { LightID, LightMode, LightK, LightR, LightB, LightW } from './trigger.js'
+import { LightID, LightMode, LightK, LightR, LightB, LightW1, LightW2 } from './trigger.js'
 import { emitter } from '../ws/bridgeEvent.js'
 
 
@@ -41,8 +41,11 @@ function lightBridge(data) {
     if (LightB(data)) {
         msgBridge(data, "B")
     }
-    if (LightW(data)) {
-        msgBridge(data, "W")
+    if (LightW1(data)) {
+        msgBridge(data, "W1")
+    }
+    if (LightW2(data)) {
+        msgBridge(data, "W2")
     }
     if (LightMode(data)) {
         msgBridge(data, "MODE")
