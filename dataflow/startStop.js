@@ -23,15 +23,15 @@ data example
 function getSystemSetting() {
     const TSET = getValue('ENVSYSTEM', 'SETTING', 'TSET')
     const HSET = getValue('ENVSYSTEM', 'SETTING', 'HSET')
-    const F = getValue('ENVSYSTEM', 'SETTING', 'F')
-    return { TSET, HSET, F }
+    // const F = getValue('ENVSYSTEM', 'SETTING', 'F')
+    return { TSET, HSET }
 }
 
 function startStop(data) {
     if ( SYSSTART(data) ){
         if ( data.values.KS === 1 ){
             // 系统启动
-            const { TSET, HSET, F } = getSystemSetting()
+            const { TSET, HSET } = getSystemSetting()
             // 1. 打开正压风机
             newAirValve('W1', 1)
             newAirValve('W2', 1)

@@ -11,13 +11,13 @@ import { midValve } from './tools/devices/midValve.js'
 function getSystemSetting() {
     const TSET = getValue('ENVSYSTEM', 'SETTING', 'TSET')
     const HSET = getValue('ENVSYSTEM', 'SETTING', 'HSET')
-    const F = getValue('ENVSYSTEM', 'SETTING', 'F')
-    return { TSET, HSET, F }
+    // const F = getValue('ENVSYSTEM', 'SETTING', 'F')
+    return { TSET, HSET }
 }
 
 function setTH(data) {
     if ( ENVSETTH(data) ){
-        const { TSET, HSET, F } = getSystemSetting()
+        const { TSET, HSET } = getSystemSetting()
         
         // 设温度
         heaterSetT('S1', TSET-1)

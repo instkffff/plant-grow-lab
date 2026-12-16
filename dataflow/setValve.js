@@ -15,13 +15,13 @@ data example
 function getSystemSetting() {
     const TSET = getValue('ENVSYSTEM', 'SETTING', 'TSET')
     const HSET = getValue('ENVSYSTEM', 'SETTING', 'HSET')
-    const F = getValue('ENVSYSTEM', 'SETTING', 'F')
-    return { TSET, HSET, F }
+    // const F = getValue('ENVSYSTEM', 'SETTING', 'F')
+    return { TSET, HSET }
 }
 
 function setValve(data) {
     if (CO2(data)) {
-        const { TSET, HSET, F } = getSystemSetting()
+        const { TSET, HSET } = getSystemSetting()
 
         const CO2Value = data.values['CO2']
         console.log(CO2Value)
