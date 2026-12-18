@@ -37,7 +37,7 @@ function startStop(data) {
             newAirValve('W2', 1)
 
             // 2. 打开制冷器
-            coolerOpen('S1')
+            /* coolerOpen('S1')
             coolerOpen('S2')
             coolerOpen('S3')
             coolerOpen('S4')
@@ -47,22 +47,22 @@ function startStop(data) {
             coolerSetTemp('S2', TSET)
             coolerSetTemp('S3', TSET)
             coolerSetTemp('S4', TSET)
-            coolerSetTemp('S5', TSET)
+            coolerSetTemp('S5', TSET) */
             // 3. 打开温控器
             heaterToggle('S1', 10)
             heaterToggle('S2', 10)
             
-            heaterSetT('S1', TSET-1)
-            heaterSetT('S2', TSET-1)
+            heaterSetT('S1', TSET)
+            heaterSetT('S2', TSET)
 
             // 4. 打开除湿机
-            dryToggle('S1', 1)
-            dryToggle('S2', 1)
+            /* dryToggle('S1', 1)
+            dryToggle('S2', 1) */
 
-            drySetH('S1', HSET+1)
+            drySetH('S1', HSET)
             drySetT('S1', TSET)
 
-            drySetH('S2', HSET+1)
+            drySetH('S2', HSET)
             drySetT('S2', TSET)
 
             // 5. 打开加湿机
@@ -72,17 +72,17 @@ function startStop(data) {
             wetAdd('S4', 1)
             wetAdd('S5', 1)
 
-            wetToggle('S1', 1)
+            /* wetToggle('S1', 1)
             wetToggle('S2', 1)
             wetToggle('S3', 1)
             wetToggle('S4', 1)
-            wetToggle('S5', 1)
+            wetToggle('S5', 1) */
 
-            wetSetH('S1', HSET)
-            wetSetH('S2', HSET)
-            wetSetH('S3', HSET)
-            wetSetH('S4', HSET)
-            wetSetH('S5', HSET)
+            wetSetH('S1', 95)
+            wetSetH('S2', 95)
+            wetSetH('S3', 95)
+            wetSetH('S4', 95)
+            wetSetH('S5', 95)
             
             // 6. 打开隔断风阀
             midValve('S1', 1)
@@ -95,12 +95,12 @@ function startStop(data) {
             newAirValve('W1', 0)
             newAirValve('W2', 0)
 
-            // 2. 关闭制冷器
+            /* // 2. 关闭制冷器
             coolerClose('S1')
             coolerClose('S2')
             coolerClose('S3')
             coolerClose('S4')
-            coolerClose('S5')
+            coolerClose('S5') */
 
             // 3. 关闭温控器
             heaterToggle('S1', 20)
@@ -116,6 +116,12 @@ function startStop(data) {
             wetAdd('S3', 0)
             wetAdd('S4', 0)
             wetAdd('S5', 0)
+
+            wetSetH('S1', 10)
+            wetSetH('S2', 10)
+            wetSetH('S3', 10)
+            wetSetH('S4', 10)
+            wetSetH('S5', 10)
 
             wetToggle('S1', 0)
             wetToggle('S2', 0)

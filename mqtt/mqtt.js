@@ -8,11 +8,15 @@ import { syncData } from '../dataflow/sync.js';
 import { startStop } from '../dataflow/startStop.js';
 import { setTH } from '../dataflow/setTH.js';
 import { setValve } from '../dataflow/setValve.js';
-import { waterFill } from '../dataflow/waterFill.js';
+// import { waterFill } from '../dataflow/waterFill.js';
 import { lightBridge } from '../dataflow/lightBridge.js';
 import { heaterOnOff } from '../dataflow/heaterOnOff.js';
 
 import { setHeatWatt } from '../dataflow/setHeatWatt.js';
+
+import { setDryWetOnOff } from '../dataflow/DryWetOnOff.js';
+
+import { setManualS5Wet } from '../dataflow/manualS5Wet.js';
 
 
 
@@ -40,6 +44,9 @@ const handleMain = (msgString) => {
         startStop(data);
         setTH(data);
         setValve(data);
+        setDryWetOnOff(data);
+        setManualS5Wet(data);
+
         // waterFill(data);
         setHeatWatt(data);
         heaterOnOff(data);
