@@ -1,4 +1,5 @@
 import { getAH, getAagT, getAagH } from './tools/env/env.js'
+import { getValue, getRow } from '../sqlite/read.js'
 
 import { dryToggle, drySetH, drySetT } from './tools/devices/dry.js'
 import { wetToggle, wetSetH, wetAdd, wetDrain } from './tools/devices/wet.js'
