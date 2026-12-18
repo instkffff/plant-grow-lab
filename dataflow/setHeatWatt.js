@@ -1,4 +1,4 @@
-import { SENSORPLANT, ENVSETTH } from './trigger.js'
+import { THVIEW, ENVSETTH } from './trigger.js'
 import { getValue, getRow } from '../sqlite/read.js'
 
 import { wind } from '../config.js'
@@ -25,7 +25,7 @@ function wattPercent(heatWatt, wind, tempAim, tempCur) {
 }
 
 function setHeatWatt(data) {
-    if (SENSORPLANT(data) || ENVSETTH(data)) {
+    if (THVIEW(data) || ENVSETTH(data)) {
         const temps = [
             getValue('ENVSYSTEM', 'ENV', 'T1'),
             getValue('ENVSYSTEM', 'ENV', 'T2'),

@@ -4,7 +4,7 @@ import { getValue, getRow } from '../sqlite/read.js'
 import { dryToggle, drySetH, drySetT } from './tools/devices/dry.js'
 import { wetToggle, wetSetH, wetAdd, wetDrain } from './tools/devices/wet.js'
 
-import { SENSORPLANT, ENVSETTH, SYSSTART } from './trigger.js'
+import { ENVSETTH, SYSSTART, THVIEW } from './trigger.js'
 
 function getSystemSetting() {
     const TSET = getValue('ENVSYSTEM', 'SETTING', 'TSET')
@@ -32,7 +32,7 @@ function setDryWetOnOff(data) {
         return
     }
 
-    if (SENSORPLANT(data) || ENVSETTH(data) || SYSSTART(data)) {
+    if (THVIEW(data) || ENVSETTH(data) || SYSSTART(data)) {
 
         const { TSET, HSET } = getSystemSetting()
 
