@@ -26,7 +26,7 @@ function getAagH () {
     const H2 = getValue('ENVSYSTEM', 'ENV', 'H2')
     const H3 = getValue('ENVSYSTEM', 'ENV', 'H3')
     const H4 = getValue('ENVSYSTEM', 'ENV', 'H4')
-    return ((H1 + H2 + H3 + H4) / 4000
+    return (H1 + H2 + H3 + H4) / 4000
 }
 
 export { getAH, getAagT, getAagH }
