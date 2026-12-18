@@ -23,9 +23,6 @@ function setTH(data) {
 
     const { TSET, HSET } = getSystemSetting()
 
-    const aimAH = aimAH(TSET, HSET)
-    const avgAH = avgAH()
-
     // 设温度
     heaterSetT('S1', TSET)
     heaterSetT('S2', TSET)
