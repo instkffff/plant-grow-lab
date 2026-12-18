@@ -1,9 +1,9 @@
-import { SENSORPLANT, ENVSETTH } from './trigger.js'
+import { THVIEW, ENVSETTH } from './trigger.js'
 import { getValue, getRow } from '../sqlite/read.js'
 import { heaterSetT, heaterToggle } from './tools/devices/heater.js'
 
 function heaterOnOff(data) {
-    if ( SENSORPLANT(data) ){
+    if ( THVIEW(data) ){
 
         const T1 = getValue('ENVSYSTEM', 'ENV', 'T1')
         const T2 = getValue('ENVSYSTEM', 'ENV', 'T2')
