@@ -39,7 +39,7 @@ function setDryWetOnOff(data) {
         const aimah = aimAH(TSET, HSET)
         const avgah = avgAH()
 
-        console.log("平均温度湿度:", getAH(getAagT(), getAagH()))
+        console.log("平均温度湿度:", getAagT(), getAagH())
 
         if (avgah < aimah * 0.94) {
 
