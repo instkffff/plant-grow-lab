@@ -8,6 +8,13 @@ import { dryToggle, drySetH, drySetT } from './tools/devices/dry.js'
 import { wetToggle, wetSetH, wetAdd, wetDrain } from './tools/devices/wet.js'
 import { midValve } from './tools/devices/midValve.js'
 
+function getSystemSetting() {
+    const TSET = getValue('ENVSYSTEM', 'SETTING', 'TSET')
+    const HSET = getValue('ENVSYSTEM', 'SETTING', 'HSET')
+    // const F = getValue('ENVSYSTEM', 'SETTING', 'F')
+    return { TSET, HSET }
+}
+
 function setTH(data) {
 
     if (!ENVSETTH(data)) {
