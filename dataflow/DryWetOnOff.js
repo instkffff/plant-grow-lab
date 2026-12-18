@@ -43,7 +43,7 @@ function setDryWetOnOff(data) {
 
         if (avgah < aimah * 0.94) {
 
-            console.log("湿度过低")
+            console.log("湿度过低", avgah, aimah)
 
             wetToggle("S1", 1)
             wetToggle("S2", 1)
@@ -55,7 +55,7 @@ function setDryWetOnOff(data) {
 
         } else if (avgah < aimah * 1.03 && avgah > aimah * 0.97) {
 
-            console.log("湿度正常")
+            console.log("湿度正常", avgah, aimah)
 
             wetToggle("S1", 0)
             wetToggle("S2", 0)
@@ -67,7 +67,7 @@ function setDryWetOnOff(data) {
 
         } else {
 
-            console.log("湿度过高")
+            console.log("湿度过高", avgah, aimah)
 
             wetToggle("S1", 0)
             wetToggle("S2", 0)
