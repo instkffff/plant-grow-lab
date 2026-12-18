@@ -71,7 +71,7 @@ const ENV = [
 ]
 
 const SETTING = [
-    'TSET', 'HSET', 'KS', 'F'
+    'TSET', 'HSET', 'KS', 'F', 'M5WET'
 ]
 
 const EQ = [
