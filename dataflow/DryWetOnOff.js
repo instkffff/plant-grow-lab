@@ -19,23 +19,29 @@ function avgAH() {
 
 // console.log(avgAH())
 
-function aimAH( TSET , HSET) {
-    return getAH( TSET, HSET/100 )
+function aimAH(TSET, HSET) {
+    return getAH(TSET, HSET / 100)
 }
 
 // console.log(aimAH(30, 0.6))
 
 function setDryWetOnOff(data) {
-    if (SENSORPLANT(data) || ENVSETTH(data)){
+    const systemK = getValue('ENVSYSTEM', 'SETTING', 'KS')
+
+    if (systemK === 0) {
+        return
+    }
+    
+    if (SENSORPLANT(data) || ENVSETTH(data)) {
 
         const { TSET, HSET } = getSystemSetting()
 
         const aimah = aimAH(TSET, HSET)
         const avgah = avgAH()
 
-        console.log( "平均温度湿度:", getAH(getAagT(), getAagH()))
+        console.log("平均温度湿度:", getAH(getAagT(), getAagH()))
 
-        if (avgah < aimah*0.94){
+        if (avgah < aimah * 0.94) {
 
             wetToggle("S1", 1)
             wetToggle("S2", 1)
@@ -45,7 +51,7 @@ function setDryWetOnOff(data) {
             dryToggle("S1", 0)
             dryToggle("S2", 0)
 
-        } else if ( avgah < aimah*1.03 && avgah > aimah*0.97 ){
+        } else if (avgah < aimah * 1.03 && avgah > aimah * 0.97) {
 
             wetToggle("S1", 0)
             wetToggle("S2", 0)
