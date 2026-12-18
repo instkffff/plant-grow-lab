@@ -18,7 +18,7 @@ function getAagT () {
     const T2 = getValue('ENVSYSTEM', 'ENV', 'T2')
     const T3 = getValue('ENVSYSTEM', 'ENV', 'T3')
     const T4 = getValue('ENVSYSTEM', 'ENV', 'T4')
-    return ((T1 + T2 + T3 + T4) / 4)/1000
+    return (T1 + T2 + T3 + T4) / 4
 }
 
 function getAagH () {
