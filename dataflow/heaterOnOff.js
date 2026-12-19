@@ -21,8 +21,8 @@ function heaterOnOff(data) {
             heaterToggle('S1', 10)
             heaterToggle('S2', 10)
 
-            heaterWind('S1', 1)
             heaterWind('S2', 1)
+            heaterWind('S3', 1)
 
             console.log('heater on')
         }
@@ -30,8 +30,8 @@ function heaterOnOff(data) {
             heaterToggle('S1', 20)
             heaterToggle('S2', 20)
 
-            heaterWind('S1', 0)
             heaterWind('S2', 0)
+            heaterWind('S3', 0)
             
             console.log('heater off')
         }

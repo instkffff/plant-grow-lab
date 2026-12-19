@@ -52,8 +52,8 @@ function startStop(data) {
             heaterToggle('S1', 10)
             heaterToggle('S2', 10)
 
-            heaterWind('S1', 1)
             heaterWind('S2', 1)
+            heaterWind('S3', 1)
             
             heaterSetT('S1', TSET)
             heaterSetT('S2', TSET)
@@ -109,8 +109,8 @@ function startStop(data) {
             heaterToggle('S1', 20)
             heaterToggle('S2', 20)
 
-            heaterWind('S1', 0)
             heaterWind('S2', 0)
+            heaterWind('S3', 0)
 
             // 4. 关闭除湿机
             dryToggle('S1', 0)
