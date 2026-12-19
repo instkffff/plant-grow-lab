@@ -41,7 +41,7 @@ function setDryWetOnOff(data) {
 
         console.log("平均温度湿度:", getAagT(), getAagH())
 
-        if (avgah < aimah * 0.94) {
+        if (avgah < aimah * 0.90) {
 
             console.log("湿度过低", avgah, aimah)
 
@@ -53,7 +53,7 @@ function setDryWetOnOff(data) {
             dryToggle("S1", 0)
             dryToggle("S2", 0)
 
-        } else if (avgah < aimah * 1.03 && avgah > aimah * 0.97) {
+        } else if (avgah < aimah * 1.05 && avgah > aimah * 0.95) {
 
             console.log("湿度正常", avgah, aimah)
 
