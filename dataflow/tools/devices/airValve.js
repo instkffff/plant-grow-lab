@@ -13,17 +13,10 @@ import { mqttPublish, reqWrite } from '../../../mqtt/mqtt.js'
 /**
  * 控制新风阀的开度。
  * @param {string} valve - 阀门标识，如 "W1" 或 "W2"。
- * @param {number} F - 阀门开度值，范围 0–10000（对应 0–10V）。
+ * @param {number} K - 风机开关，范围 0-1（对应开，1对应关）。
  * @returns {void}
  */
-function newAirValve(valve, F) {
-    /* const msg = {
-        node: "NEWAIR",
-        group: "VALVE",
-        tag: valve,
-        value: F
-    } */
-
+function newAirValve(valve, K) {
     let msg = {}
 
     if (valve == 'W1') {
@@ -31,14 +24,14 @@ function newAirValve(valve, F) {
             node: "COOLHUM",
             group: "S4",
             tag: "K2",
-            value: F
+            value: K
         }
     } else if (valve == 'W2') {
         msg = {
             node: "COOLHUM",
             group: "S5",
             tag: "K2",
-            value: F
+            value: K
         }
     }
 
