@@ -57,4 +57,19 @@ function heaterSetP(group, percent) {
     }
 }
 
-export { heaterSetT, heaterToggle, heaterSetP }
+function heaterWind(group, state) {
+    const msg = {
+        node: "COOLHUM",
+        group: group,
+        tag: "K2",
+        value: state
+    }
+    const msgobj = msgMaker(msg)
+    try {
+        mqttPublish(reqWrite, JSON.stringify(msgobj))
+    } catch (error) {
+        console.error("Error publishing message heaterWind:", error);
+    }
+}
+
+export { heaterSetT, heaterToggle, heaterSetP, heaterWind }

@@ -3,7 +3,7 @@ import { getValue, getRow } from '../sqlite/read.js'
 
 import { newAirValve } from './tools/devices/airValve.js'
 import { coolerOpen, coolerClose, coolerSetTemp } from './tools/devices/cooler.js'
-import { heaterSetT, heaterToggle } from './tools/devices/heater.js'
+import { heaterSetT, heaterToggle, heaterWind } from './tools/devices/heater.js'
 import { dryToggle, drySetH, drySetT } from './tools/devices/dry.js'
 import { wetToggle, wetSetH, wetAdd, wetDrain } from './tools/devices/wet.js'
 import { midValve } from './tools/devices/midValve.js'
@@ -51,6 +51,9 @@ function startStop(data) {
             // 3. 打开温控器
             heaterToggle('S1', 10)
             heaterToggle('S2', 10)
+
+            heaterWind('S1', 1)
+            heaterWind('S2', 1)
             
             heaterSetT('S1', TSET)
             heaterSetT('S2', TSET)
@@ -105,6 +108,9 @@ function startStop(data) {
             // 3. 关闭温控器
             heaterToggle('S1', 20)
             heaterToggle('S2', 20)
+
+            heaterWind('S1', 0)
+            heaterWind('S2', 0)
 
             // 4. 关闭除湿机
             dryToggle('S1', 0)

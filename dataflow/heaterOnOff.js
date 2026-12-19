@@ -1,6 +1,6 @@
 import { THVIEW, ENVSETTH } from './trigger.js'
 import { getValue, getRow } from '../sqlite/read.js'
-import { heaterSetT, heaterToggle } from './tools/devices/heater.js'
+import { heaterSetT, heaterToggle, heaterWind } from './tools/devices/heater.js'
 
 function heaterOnOff(data) {
     if ( THVIEW(data) ){
@@ -20,11 +20,19 @@ function heaterOnOff(data) {
         if ( Tavg < Tset - 0.5 && systemK == 1 ){
             heaterToggle('S1', 10)
             heaterToggle('S2', 10)
+
+            heaterWind('S1', 1)
+            heaterWind('S2', 1)
+
             console.log('heater on')
         }
         else{
             heaterToggle('S1', 20)
             heaterToggle('S2', 20)
+
+            heaterWind('S1', 0)
+            heaterWind('S2', 0)
+            
             console.log('heater off')
         }
     }
