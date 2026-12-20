@@ -21,7 +21,7 @@ function dryToggleSafe(group, state) {
     // 开启时检查冷静期
     if (state === 1) {
         const now = Date.now()
-        if (dryState[group].offTime && (now - dryState[group].offTime) < DRY_COOLDOWN_MS) {
+        if (dryState[group]?.offTime && (now - dryState[group].offTime) < DRY_COOLDOWN_MS) {
             const remaining = Math.ceil((DRY_COOLDOWN_MS - (now - dryState[group].offTime)) / 1000)
             console.log(`除湿器 ${group} 处于冷静期，剩余 ${remaining} 秒不允许开启`)
             return
