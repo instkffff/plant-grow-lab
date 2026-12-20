@@ -17,7 +17,7 @@ function heaterOnOff(data) {
         const Tset = getValue('ENVSYSTEM', 'SETTING', 'TSET')
         const systemK = getValue('ENVSYSTEM', 'SETTING', 'KS')
 
-        if ( Tavg < Tset - 0.5 && systemK === 1 ){
+        if ( Tavg < Tset - 1 && systemK === 1 ){
             heaterToggle('S1', 10)
             heaterToggle('S2', 10)
 
@@ -26,7 +26,7 @@ function heaterOnOff(data) {
 
             console.log('heater on')
         }
-        else{
+        else if( Tavg > Tset + 1 ){
             heaterToggle('S1', 20)
             heaterToggle('S2', 20)
 
