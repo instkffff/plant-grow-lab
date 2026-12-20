@@ -35,13 +35,13 @@ const handleRespWrite = (msgString) => {
 };
 
 // ---- 子逻辑：处理 main 消息 ----
-const handleMain = (msgString) => {
+const handleMain = async (msgString) => {
     const data = msgParser(msgString);
     try {
         // dataFlow 处理数据
         syncData(data);
         updateDB(data);
-        startStop(data);
+        await startStop(data);
         setTH(data);
         setValve(data);
         setDryWetOnOff(data);
