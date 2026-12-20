@@ -15,6 +15,9 @@ import { mqttPublish, reqWrite } from '../../../mqtt/mqtt.js'
  * @param {number} state - 开关状态，1 为开启（使用标签 K3），0 为关闭（使用标签 K4）。
  * @returns {void}
  */
+// 存储定时器引用，用于取消之前的定时器
+const timers = {}
+
 function midValve(group, state) {
     let tagName = ""
     let delay = 0
@@ -28,6 +31,14 @@ function midValve(group, state) {
         console.error(`Error: Invalid state (${state}) for midValve`);
         return;
     }
+    
+    // 清除之前的定时器
+    const timerKey = `${group}-${tagName}`
+    if (timers[timerKey]) {
+        clearTimeout(timers[timerKey])
+        delete timers[timerKey]
+    }
+    
     const msg = {
         node: "HEATDEHUM",
         group: group,
@@ -39,7 +50,7 @@ function midValve(group, state) {
         mqttPublish(reqWrite, JSON.stringify(msgobj))
         
         // 延时后自动关闭
-        setTimeout(() => {
+        timers[timerKey] = setTimeout(() => {
             const closeMsg = {
                 node: "HEATDEHUM",
                 group: group,
@@ -48,6 +59,7 @@ function midValve(group, state) {
             }
             const closeMsgobj = msgMaker(closeMsg)
             mqttPublish(reqWrite, JSON.stringify(closeMsgobj))
+            delete timers[timerKey]
         }, delay)
     } catch (error) {
         console.error(`Error publishing message midValve:`, error);
