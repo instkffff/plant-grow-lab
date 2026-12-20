@@ -27,6 +27,8 @@ function midValve(group, state) {
         delete timers[timerKey]
     }
 
+    console.log(timers)
+
     try {
         const msgobj = msgMaker({
             node: "HEATDEHUM",
