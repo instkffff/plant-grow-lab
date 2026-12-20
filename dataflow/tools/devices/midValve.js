@@ -17,10 +17,13 @@ import { mqttPublish, reqWrite } from '../../../mqtt/mqtt.js'
  */
 function midValve(group, state) {
     let tagName = ""
+    let delay = 0
     if (state === 1) {
         tagName = "K3"
+        delay = 2000  // K3 开启后 2s 关闭
     } else if (state === 0) {
         tagName = "K4"
+        delay = 3000  // K4 开启后 3s 关闭
     } else {
         console.error(`Error: Invalid state (${state}) for midValve`);
         return;
@@ -29,11 +32,23 @@ function midValve(group, state) {
         node: "HEATDEHUM",
         group: group,
         tag: tagName,
-        value: 1001
+        value: 1
     }
     const msgobj = msgMaker(msg)
     try {
         mqttPublish(reqWrite, JSON.stringify(msgobj))
+        
+        // 延时后自动关闭
+        setTimeout(() => {
+            const closeMsg = {
+                node: "HEATDEHUM",
+                group: group,
+                tag: tagName,
+                value: 0
+            }
+            const closeMsgobj = msgMaker(closeMsg)
+            mqttPublish(reqWrite, JSON.stringify(closeMsgobj))
+        }, delay)
     } catch (error) {
         console.error(`Error publishing message midValve:`, error);
     }
