@@ -27,8 +27,6 @@ function midValve(group, state) {
         delete timers[timerKey]
     }
 
-    console.log(timers)
-
     try {
         const msgobj = msgMaker({
             node: "HEATDEHUM",
@@ -48,6 +46,8 @@ function midValve(group, state) {
                     value: 0
                 })
                 mqttPublish(reqWrite, JSON.stringify(closeMsgobj))
+
+                console.log(`MidValve ${timerKey} closed`)
             } catch (e) {
                 console.error(`Error closing midValve ${timerKey}:`, e)
             }
