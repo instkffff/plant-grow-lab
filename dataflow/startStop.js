@@ -138,7 +138,6 @@ function startStop(data) {
             // 6. 关闭隔断风阀
             midValve('S1', 0)
             midValve('S2', 0)
-
         }
     }
 }

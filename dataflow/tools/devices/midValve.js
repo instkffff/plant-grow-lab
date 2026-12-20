@@ -19,6 +19,8 @@ function midValve(group, state) {
 
     const timerKey = `${group}-${tagName}`
 
+    console.log(timerKey)
+
     // 清除之前的定时器（同 key 重复调用时避免旧定时器残留）
     if (timers[timerKey]) {
         clearTimeout(timers[timerKey])
@@ -35,7 +37,7 @@ function midValve(group, state) {
         mqttPublish(reqWrite, JSON.stringify(msgobj))
 
         timers[timerKey] = setTimeout(() => {
-            delete timers[timerKey]          // 先删，保证不留脏 key
+            delete timers[timerKey]
             try {
                 const closeMsgobj = msgMaker({
                     node: "HEATDEHUM",
