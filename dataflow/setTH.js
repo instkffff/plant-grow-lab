@@ -24,8 +24,8 @@ function setTH(data) {
     const { TSET, HSET } = getSystemSetting()
 
     // 设温度
-    heaterSetT('S1', TSET)
-    heaterSetT('S2', TSET)
+    heaterSetT('S1', TSET+2)
+    heaterSetT('S2', TSET+2)
 
     drySetH('S1', HSET)
     drySetT('S1', TSET)
