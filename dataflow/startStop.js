@@ -8,8 +8,6 @@ import { dryToggle, drySetH, drySetT } from './tools/devices/dry.js'
 import { wetToggle, wetSetH, wetAdd, wetDrain } from './tools/devices/wet.js'
 import { midValve } from './tools/devices/midValve.js'
 
-const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms))
-
 /* 
 data example
 {
@@ -29,7 +27,7 @@ function getSystemSetting() {
     return { TSET, HSET }
 }
 
-async function startStop(data) {
+function startStop(data) {
     if ( SYSSTART(data) ){
         if ( data.values.KS === 1 ){
             // 系统启动
@@ -91,7 +89,6 @@ async function startStop(data) {
             
             // 6. 打开隔断风阀
             midValve('S1', 1)
-            await delay(200)
             midValve('S2', 1)
 
         }
@@ -140,7 +137,6 @@ async function startStop(data) {
 
             // 6. 关闭隔断风阀
             midValve('S1', 0)
-            await delay(200)
             midValve('S2', 0)
         }
     }

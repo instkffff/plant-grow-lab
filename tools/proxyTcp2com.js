@@ -2,8 +2,8 @@ import { SerialPort } from 'serialport';
 import { SocksClient } from 'socks';
 
 const PROXY_HOST = '127.0.0.1';
-const PROXY_PORT = 2080;
-const TCP_HOST = '192.168.80.212';
+const PROXY_PORT = 1200;
+const TCP_HOST = '192.168.80.201';
 const TCP_PORT = 4000;
 const COM_PORT = 'COM9';
 const BAUD_RATE = 9600;
