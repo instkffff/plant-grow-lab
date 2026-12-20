@@ -8,7 +8,7 @@ import { ENVSETTH, SYSSTART, THVIEW } from './trigger.js'
 
 // 除湿器状态跟踪 { [group: string]: { offTime: number; state: number } }
 const dryState = {}
-const DRY_COOLDOWN_MS = 3 * 60 * 1000 // 3分钟冷静期
+const DRY_COOLDOWN_MS = 5 * 60 * 1000 // 5分钟冷静期
 
 /**
  * 带冷静期检查的除湿器控制（仅在开→关切换时触发冷静期）
