@@ -29,7 +29,7 @@ function midValve(group, state) {
         node: "HEATDEHUM",
         group: group,
         tag: tagName,
-        value: 1001
+        value: 301
     }
     const msgobj = msgMaker(msg)
     try {
