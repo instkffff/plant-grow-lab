@@ -204,6 +204,6 @@ export {
     writeSerial,
     addListener,
     removeListener,
-    emitEvent,
+    emitEvent
 };
 
